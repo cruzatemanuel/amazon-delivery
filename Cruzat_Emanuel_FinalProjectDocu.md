@@ -177,13 +177,19 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 2.1: Peak Period Matrix — `Day_of_Week` × `Order_Hour` (Pivot Table with Heatmap)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 2: Time and Peaks - Order_Hour by Day_of_Week Pivot Heatmap]`
+  `[INSERT SCREENSHOT: Tab 2: Time and Peaks - Order_Hour by Day_of_Week Pivot Heatmap (Part 1: Hours 0, 8–16)]`  
+  `[INSERT SCREENSHOT: Tab 2: Time and Peaks - Order_Hour by Day_of_Week Pivot Heatmap (Part 2 Extension: Hours 10–11, 17–23)]`
 - **Why it is important:**  
-  Cross-tabulates `Day_of_Week` (rows) against `Order_Hour` (columns) to highlight the exact weekday-and-hour combinations generating the highest cumulative delivery time load (`Order_Hour / Delivery_Time`), guiding granular shift scheduling.
+  Cross-tabulates `Day_of_Week` (rows) against `Order_Hour` (columns `0` and `8–23`) to highlight the exact weekday-and-hour combinations generating the highest cumulative delivery time load (`Order_Hour / Delivery_Time`), allowing Head Office to align shift capacity with exact hourly demand hotspots.
 - **Insight:**  
-  Cumulative delivery time load increases sharply from midnight (`Order_Hour = 0`, ranging from **`4,209` total minutes on `Saturday`** to **`8,381` minutes on `Wednesday`**) and afternoon lulls (`Order_Hour = 15–16`, ranging from **`6,056` minutes on `Wednesday` at `15:00`** to **`19,486` minutes on `Thursday` at `15:00`**) into the morning wave (`Order_Hour = 8–10`), where cumulative delivery minutes surge to **`30,785` minutes on `Thursday` at `08:00`**, **`29,751` minutes on `Tuesday` at `09:00`**, and **`29,400` minutes on `Tuesday` at `10:00`**. Across the full 24-hour cycle, evening dispatch hours (`17:00–21:00`) generate over **`509,000` to `628,869` cumulative delivery minutes per hour** network-wide.
+  Inspecting both halves of the horizontally scrolled heatmap reveals a sharp progression from off-peak hours to an intense evening peak:
+  - **Midnight & Midday Troughs (`Order_Hour = 0` and `12–16`):** Cumulative delivery minutes are lowest at midnight (`4,209` min on `Saturday` to `8,381` min on `Wednesday`) and during the afternoon lull (`6,056` min on `Wednesday` at `15:00` and `7,327` min at `16:00`).
+  - **Morning & Late-Morning Ramp (`Order_Hour = 8–11`):** Cumulative load builds across morning dispatch (`30,785` min on `Thursday` at `08:00`; `29,751` min on `Tuesday` at `09:00`; `29,400` min on `Tuesday` at `10:00`) and reaches **`44,907` min on `Thursday` at `11:00`** and **`42,907` min on `Tuesday` at `11:00`**.
+  - **Evening Surge Hotspot (`Order_Hour = 17–23`, Right Extension):** Starting at `17:00`, the heatmap shifts to deep orange across every day of the week (`59,574–94,731` min at `17:00`), peaking between **`19:00` and `21:00`**. **`Wednesday` evening is the #1 bottleneck in the entire matrix**, climbing from **`94,731` min (`17:00`)** and **`97,469` min (`18:00`)** to **`113,735` min (`19:00`)**, hitting the dataset's highest single-cell load of **`121,512` cumulative delivery minutes at `20:00` (8:00 PM)**, and remaining elevated at **`115,307` min (`21:00`)**, **`82,867` min (`22:00`)**, and **`80,558` min (`23:00`)**. **`Friday` evening is the #2 hotspot**, reaching **`104,454` min at `19:00`**, **`96,416` min at `20:00`**, and **`102,142` min at `21:00`** (followed by `Saturday` at `21:00` with `91,161` min and `Sunday` at `19:00` with `88,422` min).
 - **Recommended solution:**  
-  Replace flat 8-hour shift blocks with **split-wave shift rosters**: schedule a primary morning wave ramping up at **`07:45`** (especially on `Tuesday` and `Thursday` when morning load exceeds `29,000–30,785` minutes) and a maximum-capacity evening wave from **`17:00` to `22:00`**, while scaling down active staff during the `12:00–16:00` midday trough.
+  Replace uniform 8-hour shift blocks with **day-differentiated split-wave shift rosters**:
+  1. Schedule a **maximum-capacity evening wave (`17:00–22:00`)** across all seven days—with **`20%` extra surge staffing on `Wednesday` and `Friday` evenings (`19:00–21:00`)** where cell loads breach `102,000–121,512` minutes.  
+  2. Deploy a targeted **late-morning wave (`08:00–11:30`) on `Tuesday` and `Thursday`** (where `08:00–11:00` cells hit `29,127–44,907` minutes) while scaling back active shifts during the `12:00–16:00` trough.
 
 ---
 
