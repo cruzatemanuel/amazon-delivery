@@ -124,9 +124,9 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 ### 5.1 Tab 1: Overview
 
-#### Chart 1.1: Executive KPI Scorecards (`Order_ID`, `Delivery_Time`, `On Time %`, `Agent_Rating`)
+#### Chart 1.1: Executive KPI Scorecards (Total Orders, Delivery Time, On Time %, Agent Rating)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 1: Overview - Executive KPI Scorecards]`
+  ![Executive KPI Scorecards](data/charts/tab1_kpi_scorecards.jpg)
 - **Why it is important:**  
   Provides Head Office leadership with an immediate, top-level health check of network volume, average fulfillment speed, SLA compliance rate, and workforce quality before drilling into specific operational bottlenecks.
 - **Insight:**  
@@ -138,7 +138,7 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 1.2: Daily Delivery Time Trend (Smoothed Area Chart)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 1: Overview - Daily Delivery Time Trend Area Chart]`
+  ![Daily Delivery Time Trend](data/charts/tab1_daily_trend.jpg)
 - **Why it is important:**  
   Tracks daily average `Delivery_Time` across the 44-day operating window (`11 Feb 2022` to `6 Apr 2022`) to reveal whether delivery speed is improving, deteriorating, or experiencing cyclical oscillations and data-logging interruptions.
 - **Insight:**  
@@ -151,7 +151,7 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 1.3: Order Share by Vehicle Type (Donut Chart)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 1: Overview - Vehicle Share Donut Chart]`
+  ![Order Share by Vehicle Type](data/charts/tab1_vehicle_donut.jpg)
 - **Why it is important:**  
   Shows how order volume is distributed across the fleet (`Motorcycle`, `Scooter`, `Van`), allowing leadership to assess whether dispatch is over-reliant on a single vehicle class.
 - **Insight:**  
@@ -163,7 +163,7 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 1.4: Store Locations & Order Volume (Google Bubble Map)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 1: Overview - Store Locations Bubble Map]`
+  ![Store Locations and Order Volume](data/charts/tab1_store_map.jpg)
 - **Why it is important:**  
   Maps the geographic footprint of pickup stores and order density (`Order_ID` count from `27` to `175` orders per store cluster) across India after removing the `3,505` invalid zero-coordinate records.
 - **Insight:**  
@@ -177,8 +177,8 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 2.1: Peak Period Matrix — `Day_of_Week` × `Order_Hour` (Pivot Table with Heatmap)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 2: Time and Peaks - Order_Hour by Day_of_Week Pivot Heatmap (Part 1: Hours 0, 8–16)]`  
-  `[INSERT SCREENSHOT: Tab 2: Time and Peaks - Order_Hour by Day_of_Week Pivot Heatmap (Part 2 Extension: Hours 10–11, 17–23)]`
+  ![Peak Period Matrix, Part 1 (Hours 0, 8–16)](data/charts/tab2_peak_matrix_part1.jpg)  
+  ![Peak Period Matrix, Part 2 (Hours 10–11, 17–23)](data/charts/tab2_peak_matrix_part2.png)
 - **Why it is important:**  
   Cross-tabulates `Day_of_Week` (rows) against `Order_Hour` (columns `0` and `8–23`) to highlight the exact weekday-and-hour combinations generating the highest cumulative delivery time load (`Order_Hour / Delivery_Time`), allowing Head Office to align shift capacity with exact hourly demand hotspots.
 - **Insight:**  
@@ -195,7 +195,7 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 2.2: Hourly Order Volume vs. Average Delivery Time (Combo Chart)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 2: Time and Peaks - Hourly Delivery Time and Order_ID Combo Chart]`
+  ![Hourly Order Volume vs. Average Delivery Time](data/charts/tab2_hourly_combo.jpg)
 - **Why it is important:**  
   Overlays total order volume (`Order_ID` bars, right axis `0–5k`) against average `Delivery_Time` (red line, left axis `0–175` min) across all active dispatch hours (`0`, `8–23`) to test whether high order volume directly causes delivery slowdowns.
 - **Insight:**  
@@ -211,7 +211,7 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 2.3: Average Delivery Time by Day of Week (Vertical Column Chart)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 2: Time and Peaks - Average Delivery Time by Day_Of_Week Column Chart]`
+  ![Average Delivery Time by Day of Week](data/charts/tab2_day_of_week.jpg)
 - **Why it is important:**  
   Compares mean `Delivery_Time` across all seven days of the week (sorted descending) to identify which days consistently breach the 125-minute SLA threshold.
 - **Insight:**  
@@ -225,7 +225,7 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 3.1: Traffic and Weather Impact on Delivery Time (Grouped Column Chart)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 3: Conditions - Traffic and Weather Grouped Column Chart]`
+  ![Traffic and Weather Impact on Delivery Time](data/charts/tab3_traffic_weather.jpg)
 - **Why it is important:**  
   Quantifies the combined interaction effect of road congestion (`Jam`, `High`, `Medium`, `Low`) and weather (`Cloudy`, `Fog`, `Windy`, `Stormy`, `Sandstorms`, `Sunny`) on average delivery duration, revealing whether weather or traffic is the primary bottleneck.
 - **Insight:**  
@@ -241,7 +241,7 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 3.2: Distance vs. Delivery Time (Scatter Chart)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 3: Conditions - Distance_km vs Delivery_Time Scatter Chart]`
+  ![Distance vs. Delivery Time](data/charts/tab3_distance_scatter.jpg)
 - **Why it is important:**  
   Tests whether physical store-to-customer distance (`Distance_km`) is the sole determinant of `Delivery_Time`, or whether wide vertical dispersion at the same distance points to operational and traffic inefficiencies.
 - **Insight:**  
@@ -253,7 +253,7 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 3.3: Average Delivery Time by Area (Horizontal Bar Chart)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 3: Conditions - Average Delivery Time by Area Horizontal Bar Chart]`
+  ![Average Delivery Time by Area](data/charts/tab3_area_bar.jpg)
 - **Why it is important:**  
   Compares delivery speed across the four geographic zone classifications (`Semi-Urban`, `Metropolitan`, `Urban`, `Other`) to identify structural geographic bottlenecks.
 - **Insight:**  
@@ -270,7 +270,7 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 4.1: Average Delivery Time by Product Category (Horizontal Bar Chart — Top Categories vs. Others)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 4: Categories & Agent - Average Delivery Time by Category Horizontal Bar Chart]`
+  ![Average Delivery Time by Product Category](data/charts/tab4_category_bar.jpg)
 - **Why it is important:**  
   Evaluates whether specific product lines require longer handling, packaging, or transit times, comparing the top slowest categories against remaining grouped categories (`Others`).
 - **Insight:**  
@@ -282,7 +282,7 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 4.2: Agent Rating vs. Average Delivery Time (Smoothed Area / Line Chart)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 4: Categories & Agent - Agent_Rating vs Delivery_Time Line Chart]`
+  ![Agent Rating vs. Average Delivery Time](data/charts/tab4_agent_rating.jpg)
 - **Why it is important:**  
   Tests Objectives #5 and #6 by plotting courier customer rating (`Agent_Rating` from `2.5` to `5.0`) against mean `Delivery_Time` to determine whether higher-rated agents deliver faster.
 - **Insight:**  
@@ -299,7 +299,7 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 
 #### Chart 4.3: Full Product Category Performance Matrix (Table with Data Bars)
 - **Screenshot:**  
-  `[INSERT SCREENSHOT: Tab 4: Categories & Agent - Category Delivery_Time and On Time % Table with Data Bars]`
+  ![Full Product Category Performance Matrix](data/charts/tab4_category_table.jpg)
 - **Why it is important:**  
   Provides a paginated, side-by-side comparison of all **`16` product categories** (`1 - 16 / 16`), pairing visual data bars for average **`Delivery_Time`** (orange) against **`On Time %`** (red-orange) so category managers can inspect both speed and SLA compliance simultaneously.
 - **Insight:**  
@@ -314,16 +314,16 @@ Initial exploratory commands (`df.shape`, `df.head()`, `df.info()`, `df.describe
 ### 6.1 Full Dashboard Tab Screenshots
 
 #### Tab 1: Overview
-`[INSERT SCREENSHOT: Full Dashboard - Tab 1: Overview]`
+![Full Dashboard – Tab 1: Overview](data/pdf%20dashboard_pages-to-jpg-0001.jpg)
 
 #### Tab 2: Time and Peaks (`Time & Peak Hours`)
-`[INSERT SCREENSHOT: Full Dashboard - Tab 2: Time and Peaks]`
+![Full Dashboard – Tab 2: Time & Peak Hours](data/pdf%20dashboard_pages-to-jpg-0002.jpg)
 
 #### Tab 3: Conditions
-`[INSERT SCREENSHOT: Full Dashboard - Tab 3: Conditions]`
+![Full Dashboard – Tab 3: Conditions](data/pdf%20dashboard_pages-to-jpg-0003.jpg)
 
 #### Tab 4: Categories & Agent
-`[INSERT SCREENSHOT: Full Dashboard - Tab 4: Categories & Agent]`
+![Full Dashboard – Tab 4: Categories & Agent](data/pdf%20dashboard_pages-to-jpg-0004.jpg)
 
 ---
 
